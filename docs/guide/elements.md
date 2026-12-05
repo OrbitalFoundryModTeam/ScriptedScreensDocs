@@ -45,6 +45,8 @@ ui:remove("parent/child")  -- removes the child; the parent stays
 
 The short id (`ui:remove("child")`) also works while only one element ends in `/child`. If several parents have a child with that id, `ui:remove` raises an error that lists them; use the full path, or the element's handle (`handle:remove()`).
 
+To show a removed widget again, call `element(def)` with the same definition (keep the def table). There is no `add(id)` that restores a removed widget.
+
 ## Draw order (`z_index`) {#draw-order}
 
 Within the **same parent** (surface root, scroll view content, or nested container), elements stack like layers. Set **`z_index`** (snake_case) or **`zIndex`** (camelCase) on **`props` only** — not on `style`, so there is only one place to look. **Larger values draw in front** of smaller ones; when two elements share the same value, order matches **sibling order after the batch** (typically the order elements were upserted — same as pre–`z_index` “last child on top”). Set explicit `z_index` when you need overlap without relying on that order.
