@@ -1,6 +1,6 @@
 # Media Streaming (Video)
 
-Play HTTP video streams on your UI. By default the soundtrack plays at the screen. In 1.1.3 you can send it to [wired speakers](../guide/speakers). Each player hears the nearest audible output from the list. If none are available, the picture continues silently.
+By default, the soundtrack comes from the screen. Starting in 1.1.3, you can send the sound to [wired speakers](../guide/speakers). Each player hears the closest audible speaker on the list. If you walk out of range of all of them, the picture keeps playing in silence.
 
 ```lua
 local player = ui:element({
@@ -16,14 +16,13 @@ local player = ui:element({
 })
 ```
 
-- Audio responds to atmosphere — muffled in vacuum, normal in pressurized rooms
-- Players adjust per-screen volume with **Ctrl+Alt+MouseWheel**
-- Global mute toggle in client config
-- If the game applies a **mixer snapshot** (for example during an airlock pressurisation cycle), playback that was interrupted is **restarted** when the server still expects the clip to be playing — audio no longer stays permanently silent after that transition
+Look at the screen and use **Ctrl+Alt+MouseWheel** to adjust its volume. You can mute all media in the client config. Sound fades as pressure drops and goes silent in vacuum.
+
+If the game changes the audio mix while an airlock pressurizes, it can interrupt playback. The player restarts the clip if the server still has it marked as playing.
 
 | Prop | Description |
 |---|---|
-| `speakers` | 1–32 pins or numeric device IDs. Change with `player:set_props({speakers = {"d1"}})`. |
+| `speakers` | List 1–32 pins or numeric device IDs. Use `player:set_props({speakers = {"d1"}})` to switch speakers during playback. |
 | `url` | HTTP/HTTPS URL to a video file |
 | `playing` | `"true"` / `"false"` |
 | `volume` | `"0"` to `"1"` (default 1) |
@@ -36,15 +35,15 @@ local player = ui:element({
 |---|---|---|
 | `EnableExperimentalVideo` | `false` | Must be enabled on server |
 | `AllowMediaPlayback` | `true` | Master switch for all media |
-| `AllowedMediaTypes` | `mp4` | Comma-separated file extensions. Use `mp4,webm` to allow WebM as well. |
+| `AllowedMediaTypes` | `mp4` | Separate file extensions with commas. Set this to `mp4,webm` to play both formats. |
 | `MaxVideoWidth` / `MaxVideoHeight` | 640 / 360 | Maximum video texture dimensions |
 | `MaxVideoFps` | 60 | Frame rate limit |
 
-If an MP4 fails to open on a Mac, try a direct WebM file with VP8 video and Vorbis audio. Check that the server allows `webm` first. The file must be reachable from each client.
+Every player needs a direct link they can open. If a Mac has trouble with an MP4, try a WebM file with VP8 video and Vorbis audio. Make sure the server allows `webm` first.
 
 ## Client Config
 
 | Setting | Default | Description |
 |---|---|---|
-| `EnableMediaLocally` | `true` | Opt out of all media locally |
+| `EnableMediaLocally` | `true` | Turn this off to skip media on your computer. |
 | `ClientMasterVolume` | `0.5` | Scale all media audio |

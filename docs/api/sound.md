@@ -1,10 +1,10 @@
 # Sound Playback
 
-Play sounds from your scripts. Sound comes from the screen or tablet by default. Add [wired speakers](../guide/speakers) to play in several rooms. World audio needs atmosphere.
+By default, you hear sounds at the screen or tablet that plays them. To play the same sound in several rooms, connect [wired speakers](../guide/speakers). You'll need air in each room to hear them.
 
 ## Wired speakers
 
-In 1.1.3, `ss.play_sound` and `type = "sound"` both accept `speakers`. For a sound element, put the list in `props`. For a direct call, put it in the options.
+As of 1.1.3, you can pass `speakers` in the options for `ss.play_sound`. If you're building a player with `type = "sound"`, put the same list in `props`.
 
 ```lua
 local id, err = ss.play_sound("https://example.com/music.mp3", {
@@ -14,7 +14,7 @@ if not id then print(err) end
 -- Later, call ss.stop_sound("radio") to stop both speakers.
 ```
 
-Built-in sounds, MP3, WAV and OGG all use the same list. Each client downloads a remote clip once per playback, regardless of speaker count. An invalid list or no matching device returns `nil, "no_speaker"`.
+The same list works for built-in sounds and MP3, WAV or OGG files. Each player downloads the track once per playback, even if you have a speaker in every room. If the list is invalid or the chip can't find any of the speakers, the call returns `nil, "no_speaker"`.
 
 ## Playing Built-In Game Sounds
 
@@ -42,7 +42,7 @@ ss.stop_all_sounds()          -- Stop all sounds on this device
 
 ## Remote Audio
 
-If the server has media enabled (`AllowMediaPlayback = true`):
+Use a direct link to the audio file. The server needs media playback enabled (`AllowMediaPlayback = true`).
 
 ```lua
 ss.play_sound("https://example.com/alert.wav", {
@@ -54,7 +54,7 @@ ss.play_sound("https://example.com/alert.wav", {
 
 | Function                    | Description                               |
 | --------------------------- | ----------------------------------------- |
-| `ss.play_sound(src, opts?)` | Play a sound. Returns the sound id string |
+| `ss.play_sound(src, opts?)` | Returns the sound ID on success. Keep it if you want to stop the sound later. |
 | `ss.stop_sound(id)`         | Stop a specific sound by id               |
 | `ss.stop_all_sounds()`      | Stop all sounds on this device            |
 

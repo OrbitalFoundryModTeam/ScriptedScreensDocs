@@ -55,9 +55,9 @@ ScriptedScreens ships with a large collection of example scripts in the `Example
 ## Media & Assets
 
 - **ImageElement.lua** — Remote image display (PNG, JPG, animated GIF).
-- **BaseSpeakers.lua** — Play a chime on two [wired speakers](../guide/speakers).
-- **MediaPlayer.lua** — Play MP3, WAV, OGG or video. Set `local speakers` once for music and video.
-- **Optional AI examples** — The [StationeersLua AI add-on](https://orbitalfoundrymodteam.github.io/StationeersLuaDocs/guide/slai) includes `ss_slai_chat.lua` for a text console and `ss_voice_door.lua` for voice control.
+- **BaseSpeakers.lua** rings a shift bell on two [wired speakers](../guide/speakers).
+- **MediaPlayer.lua** plays MP3, WAV, OGG and video files. Set `local speakers` once to use the same speakers for all of them.
+- The [StationeersLua AI add-on](https://orbitalfoundrymodteam.github.io/StationeersLuaDocs/guide/slai) includes `ss_slai_chat.lua` for typing questions at a console and `ss_voice_door.lua` for opening and closing a door by voice.
 - **SoundDemo.lua** — Built-in game sounds, announcements, and remote audio.
 - **PrefabIconDemo.lua** — Browse and display game item/structure icons.
 
