@@ -1,6 +1,20 @@
 # Sound Playback
 
-Play sounds from your scripts. Sounds originate from the screen/tablet position and respond to atmosphere — muffled in vacuum, normal in pressurized rooms.
+Play sounds from your scripts. Sound comes from the screen or tablet by default. Add [wired speakers](../guide/speakers) to play in several rooms. World audio needs atmosphere.
+
+## Wired speakers
+
+In 1.1.3, `ss.play_sound` and `type = "sound"` both accept `speakers`. For a sound element, put the list in `props`. For a direct call, put it in the options.
+
+```lua
+local id, err = ss.play_sound("https://example.com/music.mp3", {
+    speakers = {"d0", "d1"}, loop = true, id = "radio"
+})
+if not id then print(err) end
+-- Later, call ss.stop_sound("radio") to stop both speakers.
+```
+
+Built-in sounds, MP3, WAV and OGG all use the same list. Each client downloads a remote clip once per playback, regardless of speaker count. An invalid list or no matching device returns `nil, "no_speaker"`.
 
 ## Playing Built-In Game Sounds
 
@@ -48,6 +62,7 @@ ss.play_sound("https://example.com/alert.wav", {
 
 | Option   | Type    | Default | Description                |
 | -------- | ------- | ------- | -------------------------- |
+| `speakers` | table | screen | 1–32 speaker pins or numeric device IDs |
 | `volume` | number  | 1.0     | Volume (0..1)              |
 | `loop`   | boolean | false   | Loop the sound             |
 | `id`     | string  | auto    | Explicit id for later stop |

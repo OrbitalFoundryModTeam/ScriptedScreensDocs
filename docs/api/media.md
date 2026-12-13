@@ -1,13 +1,14 @@
 # Media Streaming (Video)
 
-Play HTTP video streams on your UI. Video renders to a texture; audio is spatialized from the screen position.
+Play HTTP video streams on your UI. By default the soundtrack plays at the screen. In 1.1.3 you can send it to [wired speakers](../guide/speakers). Each player hears the nearest audible output from the list. If none are available, the picture continues silently.
 
 ```lua
-ui:element({
+local player = ui:element({
     id = "player", type = "media",
     rect = { unit = "px", x = 0, y = 0, w = 480, h = 272 },
     props = {
         url = "https://example.com/video.mp4",
+        -- speakers = {"d0", "d1"},  -- optional
         playing = "true",
         volume = "0.8",
         loop = "true",
@@ -22,6 +23,7 @@ ui:element({
 
 | Prop | Description |
 |---|---|
+| `speakers` | 1–32 pins or numeric device IDs. Change with `player:set_props({speakers = {"d1"}})`. |
 | `url` | HTTP/HTTPS URL to a video file |
 | `playing` | `"true"` / `"false"` |
 | `volume` | `"0"` to `"1"` (default 1) |
@@ -34,8 +36,11 @@ ui:element({
 |---|---|---|
 | `EnableExperimentalVideo` | `false` | Must be enabled on server |
 | `AllowMediaPlayback` | `true` | Master switch for all media |
-| `AllowedMediaTypes` | — | Restrict file extensions |
-| `MaxResolutionWidth/Height` | — | Limit resource usage |
+| `AllowedMediaTypes` | `mp4` | Comma-separated file extensions. Use `mp4,webm` to allow WebM as well. |
+| `MaxVideoWidth` / `MaxVideoHeight` | 640 / 360 | Maximum video texture dimensions |
+| `MaxVideoFps` | 60 | Frame rate limit |
+
+If an MP4 fails to open on a Mac, try a direct WebM file with VP8 video and Vorbis audio. Check that the server allows `webm` first. The file must be reachable from each client.
 
 ## Client Config
 

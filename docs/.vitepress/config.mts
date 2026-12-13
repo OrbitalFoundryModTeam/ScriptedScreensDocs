@@ -44,6 +44,7 @@ export default defineConfig({
             { text: 'Surfaces & Views', link: '/guide/surfaces' },
             { text: 'Elements', link: '/guide/elements' },
             { text: 'Colors & Gradients', link: '/guide/colors' },
+            { text: 'Wired Speakers & Voice', link: '/guide/speakers' },
             { text: 'Input & Events', link: '/guide/input-events' },
             { text: 'Virtual Resolution', link: '/guide/virtual-resolution' },
             { text: 'Persistence', link: '/guide/persistence' },
