@@ -39,7 +39,7 @@ If the game changes the audio mix while an airlock pressurizes, it can interrupt
 | `MaxVideoWidth` / `MaxVideoHeight` | 640 / 360 | Maximum video texture dimensions |
 | `MaxVideoFps` | 60 | Frame rate limit |
 
-Every player needs a direct link they can open. If a Mac has trouble with an MP4, try a WebM file with VP8 video and Vorbis audio. Make sure the server allows `webm` first.
+Every player needs a direct link they can open. If an MP4 won’t play, try a WebM file with VP8 video and Vorbis audio. Make sure the server allows `webm` first.
 
 ## Client Config
 
