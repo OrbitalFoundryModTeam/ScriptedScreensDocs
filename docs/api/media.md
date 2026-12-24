@@ -47,3 +47,4 @@ Every player needs a direct link they can open. If an MP4 won’t play, try a We
 |---|---|---|
 | `EnableMediaLocally` | `true` | Turn this off to skip media on your computer. |
 | `ClientMasterVolume` | `0.5` | Scale all media audio |
+| `VideoViewDistance` | `30` | Sets the range in meters for video and its soundtrack. Set to `0` to use the normal screen range and `AudioMaxDistance` for sound. |
