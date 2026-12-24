@@ -55,7 +55,8 @@ ScriptedScreens ships with a large collection of example scripts in the `Example
 ## Media & Assets
 
 - **ImageElement.lua** — Remote image display (PNG, JPG, animated GIF).
-- **MediaPlayer.lua** — HTTP video streaming with spatial audio.
+- **BaseSpeakers.lua** plays a test sound at the console and a [wired speaker](../guide/speakers) found by name.
+- **MediaPlayer.lua** plays MP3, WAV, OGG and video files. Set `local speakers` once to use the same speakers for all of them.
 - **SoundDemo.lua** — Built-in game sounds, announcements, and remote audio.
 - **PrefabIconDemo.lua** — Browse and display game item/structure icons.
 
