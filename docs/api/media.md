@@ -1,6 +1,6 @@
 # Media Streaming (Video)
 
-By default, the soundtrack comes from the screen. In 1.1.3 or newer, set `speakers = {"Main Speaker"}` to select a [wired speaker](../guide/speakers) by its Labeller name. Include `"console"` to keep the screen as an option. Each player hears the nearest audible output on the list. If none are audible, the video continues silently while the screen is in range.
+By default, the soundtrack comes from the screen. In 1.1.3 or newer, set `speaker_ids = {ic.find("Main Speaker")}` to select a [wired speaker](../guide/speakers) by its Labeller name. Add `speakers = {"console"}` to keep the screen as an option. Each player hears the nearest audible output across both lists. Passing either list to `set_props` replaces the whole selection. If none are audible, the video continues silently while the screen is in range.
 
 ```lua
 local player = ui:element({
@@ -8,7 +8,7 @@ local player = ui:element({
     rect = { unit = "px", x = 0, y = 0, w = 480, h = 272 },
     props = {
         url = "https://example.com/video.mp4",
-        -- speakers = {"d0", "d1"},  -- optional
+        -- speakers = {0, 1},  -- optional
         playing = "true",
         volume = "0.8",
         loop = "true",
@@ -22,7 +22,8 @@ If the game changes the audio mix while an airlock pressurizes, it can interrupt
 
 | Prop | Description |
 |---|---|
-| `speakers` | List 1–32 outputs using `"console"`, exact Labeller names, pins, or numeric device IDs. Use `player:set_props({speakers = {"console"}})` to return to the screen. |
+| `speakers` | Numeric pin indices and/or `"console"`. Use `player:set_props({speakers = {"console"}})` to return to the screen. |
+| `speaker_ids` | Device reference IDs. Use `speaker_ids = ic.find_all("Main Speaker")` for all matching devices. |
 | `url` | HTTP/HTTPS URL to a video file |
 | `playing` | `"true"` / `"false"` |
 | `volume` | `"0"` to `"1"` (default 1) |

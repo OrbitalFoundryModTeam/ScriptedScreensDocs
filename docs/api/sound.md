@@ -4,17 +4,17 @@ By default, you hear sounds at the screen or tablet that plays them. You can rou
 
 ## Wired speakers
 
-As of 1.1.3, you can pass `speakers` in the options for `ss.play_sound`. If you're building a player with `type = "sound"`, put the same list in `props`.
+As of 1.1.3, you can pass `speakers`, `speaker_ids` or both in the options for `ss.play_sound`. If you're building a player with `type = "sound"`, put the same options in `props`.
 
 ```lua
 local id, err = ss.play_sound("https://example.com/music.mp3", {
-    speakers = {"console", "Main Speaker"}, loop = true, id = "radio"
+    speakers = {"console"}, speaker_ids = {ic.find("Main Speaker")}, loop = true, id = "radio"
 })
 if not id then print(err) end
 -- Later, call ss.stop_sound("radio") to stop both speakers.
 ```
 
-This plays at the console and the speaker labelled **Main Speaker**. You can also use assigned pins or numeric device IDs. The same list works for built-in sounds and MP3, WAV or OGG files. Each player downloads the track once per playback, even if you have a speaker in every room. If the list is invalid or the chip can't find any of the speakers, the call returns `nil, "no_speaker"`.
+This plays at the console and the speaker labelled **Main Speaker**. Use `speakers = {0, 1}` for assigned pins. Both lists together accept up to 32 entries. The same selection works for built-in sounds and MP3, WAV or OGG files. Each player downloads the track once per playback, even if you have a speaker in every room. If the list is invalid or the chip can't find any of the speakers, the call returns `nil, "no_speaker"`.
 
 ## Playing Built-In Game Sounds
 
@@ -62,7 +62,8 @@ ss.play_sound("https://example.com/alert.wav", {
 
 | Option   | Type    | Default | Description                |
 | -------- | ------- | ------- | -------------------------- |
-| `speakers` | table | screen | 1–32 outputs using `"console"`, exact Labeller names, assigned pins or numeric device IDs |
+| `speakers` | table | screen | Numeric pin indices supported by the host, plus `"console"` for the screen |
+| `speaker_ids` | table | none | Device reference IDs from `ic.find()`, `ic.find_all()` or `device_list()` |
 | `volume` | number  | 1.0     | Volume (0..1)              |
 | `loop`   | boolean | false   | Loop the sound             |
 | `id`     | string  | auto    | Explicit id for later stop |
