@@ -1,6 +1,6 @@
 # Sound Playback
 
-By default, you hear sounds at the screen or tablet that plays them. To play the same sound in several rooms, connect [wired speakers](../guide/speakers). You'll need air in each room to hear them.
+By default, you hear sounds at the screen or tablet that plays them. You can route sound to one or more [wired speakers](../guide/speakers). Speakers need air to be audible.
 
 ## Wired speakers
 
@@ -8,13 +8,13 @@ As of 1.1.3, you can pass `speakers` in the options for `ss.play_sound`. If you'
 
 ```lua
 local id, err = ss.play_sound("https://example.com/music.mp3", {
-    speakers = {"d0", "d1"}, loop = true, id = "radio"
+    speakers = {"console", "Main Speaker"}, loop = true, id = "radio"
 })
 if not id then print(err) end
 -- Later, call ss.stop_sound("radio") to stop both speakers.
 ```
 
-The same list works for built-in sounds and MP3, WAV or OGG files. Each player downloads the track once per playback, even if you have a speaker in every room. If the list is invalid or the chip can't find any of the speakers, the call returns `nil, "no_speaker"`.
+This plays at the console and the speaker labelled **Main Speaker**. You can also use assigned pins or numeric device IDs. The same list works for built-in sounds and MP3, WAV or OGG files. Each player downloads the track once per playback, even if you have a speaker in every room. If the list is invalid or the chip can't find any of the speakers, the call returns `nil, "no_speaker"`.
 
 ## Playing Built-In Game Sounds
 
@@ -62,7 +62,7 @@ ss.play_sound("https://example.com/alert.wav", {
 
 | Option   | Type    | Default | Description                |
 | -------- | ------- | ------- | -------------------------- |
-| `speakers` | table | screen | 1–32 speaker pins or numeric device IDs |
+| `speakers` | table | screen | 1–32 outputs using `"console"`, exact Labeller names, assigned pins or numeric device IDs |
 | `volume` | number  | 1.0     | Volume (0..1)              |
 | `loop`   | boolean | false   | Loop the sound             |
 | `id`     | string  | auto    | Explicit id for later stop |

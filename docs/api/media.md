@@ -1,6 +1,6 @@
 # Media Streaming (Video)
 
-By default, the soundtrack comes from the screen. Starting in 1.1.3, you can send the sound to [wired speakers](../guide/speakers). Each player hears the closest audible speaker on the list. If you walk out of range of all of them, the picture keeps playing in silence.
+By default, the soundtrack comes from the screen. In 1.1.3 or newer, set `speakers = {"Main Speaker"}` to select a [wired speaker](../guide/speakers) by its Labeller name. Include `"console"` to keep the screen as an option. Each player hears the nearest audible output on the list. If none are audible, the video continues silently while the screen is in range.
 
 ```lua
 local player = ui:element({
@@ -22,7 +22,7 @@ If the game changes the audio mix while an airlock pressurizes, it can interrupt
 
 | Prop | Description |
 |---|---|
-| `speakers` | List 1–32 pins or numeric device IDs. Use `player:set_props({speakers = {"d1"}})` to switch speakers during playback. |
+| `speakers` | List 1–32 outputs using `"console"`, exact Labeller names, pins, or numeric device IDs. Use `player:set_props({speakers = {"console"}})` to return to the screen. |
 | `url` | HTTP/HTTPS URL to a video file |
 | `playing` | `"true"` / `"false"` |
 | `volume` | `"0"` to `"1"` (default 1) |
