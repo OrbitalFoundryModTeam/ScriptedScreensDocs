@@ -54,19 +54,19 @@ If you're writing your own player, put `speakers`, `speaker_ids` or both in the 
 
 ## Talk to the console
 
-With [StationeersLua AI](https://orbitalfoundrymodteam.github.io/StationeersLuaDocs/guide/slai) installed, you can talk straight to the console. It has its own mic and speaker. Try `Examples/chat_basic.lua` from the AI mod, or run `Examples/ss_slai_chat.lua` if you'd like to type your questions.
+With [StationeersLua AI](https://orbitalfoundrymodteam.github.io/StationeersLuaDocs/guide/slai) (beta) installed, you can talk straight to the console. It has its own mic and speaker. Try `Examples/chat_basic.lua` from the AI mod, or run `Examples/ss_slai_chat.lua` if you'd like to type your questions.
 
-To use two microphones, print two copies of **Kit (Lua Audio)** and build two **Lua Microphones**. Assign two speakers to d0 and d1 and the mics to d2 and d3. The AI add-on uses pin names or device IDs in its lists.
+To use two microphones, print two copies of **Kit (Lua Audio)** and build two **Lua Microphones**. Assign two speakers to d0 and d1 and the mics to d2 and d3.
 
 These calls are independent. The first listens on either microphone. The second tests speaker output immediately.
 
 ```lua
 local speech, tts = slai.speech(), slai.tts()
-local request = speech.listen({microphones = {"d2", "d3"}, require_ptt = true})
-local reply = tts.speak("Speaker test.", {speakers = {"d0", "d1"}})
+local request = speech.listen({microphones = {2, 3}, require_ptt = true})
+local reply = tts.speak("Speaker test.", {speakers = {0, 1}})
 ```
 
-Each listen handles one request. If two people might speak at once, try the [multiplayer intercom](https://orbitalfoundrymodteam.github.io/StationeersLuaDocs/guide/slai-voice#when-two-people-talk-at-once). Check the pins before switching scripts. The intercom pairs each mic with its speaker on d0/d1 and d2/d3.
+Each listen handles one request. If two people might speak at once, try the [multiplayer intercom](https://orbitalfoundrymodteam.github.io/StationeersLuaDocs/guide/slai-voice#when-two-people-talk-at-once). It finds each room's mic and speaker by their Labeller names, so name them before switching scripts.
 
 ## Troubleshooting
 
