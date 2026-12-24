@@ -56,7 +56,7 @@ If you're writing your own player, put `speakers`, `speaker_ids` or both in the 
 
 With [StationeersLua AI](https://orbitalfoundrymodteam.github.io/StationeersLuaDocs/guide/slai) (beta) installed, you can talk straight to the console. It has its own mic and speaker. Try `Examples/chat_basic.lua` from the AI mod, or run `Examples/ss_slai_chat.lua` if you'd like to type your questions.
 
-To use two microphones, print two copies of **Kit (Lua Audio)** and build two **Lua Microphones**. Assign two speakers to d0 and d1 and the mics to d2 and d3.
+To use two microphones, print two copies of **Kit (Intercom)** and build two **Intercom Microphones**. Assign two speakers to d0 and d1 and the mics to d2 and d3.
 
 These calls are independent. The first listens on either microphone. The second tests speaker output immediately.
 
